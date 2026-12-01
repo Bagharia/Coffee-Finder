@@ -19,8 +19,8 @@ daté : le consulter avant de défaire quelque chose qui semble inutile.
 | Arbo | `front/frontend/` et `back/`, deux `package.json` séparés |
 
 ```bash
-cd back && npm run dev            # nodemon, port 3000
-cd front/frontend && npm run dev  # vite, port 5173
+cd back && npm run dev            # nodemon, port 3300
+cd front/frontend && npm run dev  # vite, port 5300
 ```
 
 Le front parle au back via `VITE_API_URL`. Aucune URL d'API en dur dans un
@@ -187,7 +187,7 @@ sous forme de règles : ce sont des propriétés à préserver, pas des tâches.
 6. Gestionnaire d'erreurs global, 404 global et en-têtes de sécurité écrits à la
    main dans `middleware/securityHeaders.js` — pas de `helmet`, la stack suffit.
 7. `FRONTEND_URL` obligatoire en production : sans elle, l'origine CORS se
-   replierait silencieusement sur `localhost:5173`.
+   replierait silencieusement sur `localhost:5300`.
 8. **Connexion à temps constant.** `login` compare toujours contre un hachage,
    celui du compte ou un leurre calculé au démarrage. Sans ça l'absence de
    compte se lisait au chronomètre — 1,4 ms contre 70 — et le message identique

@@ -10,6 +10,49 @@ fait, en absolu.
 
 ---
 
+## 2026-10-29 — Une API qui se disait en ligne sans rien écouter
+
+### Le faux « API sur… »
+
+`app.listen(PORT, () => journal.info('API SpotThePlace sur …'))` : le rappel
+était lu comme « appelé quand ça marche ». Depuis Express 5, il est aussi appelé
+quand l'écoute échoue, avec l'erreur en premier argument. Notre rappel n'en
+prenait aucun : l'erreur était jetée, et le message de succès s'affichait.
+
+Le scénario concret : Kaboo tourne déjà sur 3000, on lance l'API. Le journal
+annonce « API sur http://localhost:3000 », puis « Base de données connectée ».
+Le processus reste vivant, retenu par le pool MySQL. Mais c'est Kaboo qui répond
+aux requêtes du front. On cherche alors le défaut dans les routes, les cookies
+ou CORS : partout sauf au bon endroit.
+
+### Ce qui a été fait
+
+Le rappel lit l'erreur, la journalise en clair (« déjà utilisé par un autre
+programme ») et sort avec le code 1.
+
+Les ports de développement passent à 3300 (API) et 5300 (front), pour ne plus
+croiser Kaboo. Ce n'est pas le correctif : changer de port évite cette
+collision-là, pas la suivante. Côté Vite, `strictPort` suit la même idée — sans
+lui, un 5300 occupé ferait basculer le front sur 5301, une origine que
+`FRONTEND_URL` n'autorise pas.
+
+### Ce qui est vérifié, et ce qui ne l'est pas
+
+Rejoué le 2026-12-01 sur un port occupé exprès : l'ancien code reste vivant et
+annonce l'API, le nouveau sort avec le code 1. Les 30 tests du back passent.
+Aucun test automatique ne couvre ce cas.
+Le port par défaut change aussi en production si `PORT` n'y est pas défini : à
+vérifier chez l'hébergeur avant de déployer.
+
+### Le réflexe généralisable
+
+Un rappel n'est pas une preuve de succès : regarder d'abord s'il reçoit une
+erreur, surtout après une montée de version majeure. Et un processus vivant
+n'est pas un service qui répond — quand une réponse n'a aucun sens, vérifier
+d'abord *qui* répond : `lsof -nP -iTCP:3300 -sTCP:LISTEN`.
+
+---
+
 ## 2026-10-10 — Un fond de carte sobre, et une URL qui n'en était pas une
 
 ### « Une seule URL à changer » aurait donné une carte blanche

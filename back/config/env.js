@@ -69,7 +69,7 @@ const lireSiteUrl = () => {
     if (EN_PRODUCTION) {
       throw new Error('SITE_URL est obligatoire en production (ex. https://spotheplace.fr), pour le sitemap.');
     }
-    return 'http://localhost:5173';
+    return 'http://localhost:5300';
   }
 
   try {
@@ -103,7 +103,7 @@ const sslBase = () => {
 const DB_SSL = process.env.DB_SSL === '1' ? sslBase() : undefined;
 
 module.exports = {
-  PORT: Number(process.env.PORT) || 3000,
+  PORT: Number(process.env.PORT) || 3300,
   COOKIE_SAMESITE,
   NODE_ENV,
   EN_PRODUCTION,
@@ -115,7 +115,7 @@ module.exports = {
   FRONTEND_URL: process.env.FRONTEND_URL || (
     EN_PRODUCTION
       ? (() => { throw new Error('FRONTEND_URL est obligatoire en production.'); })()
-      : 'http://localhost:5173'
+      : 'http://localhost:5300'
   ),
   DB: {
     host: process.env.DB_HOST,

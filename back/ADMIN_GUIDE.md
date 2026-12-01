@@ -38,7 +38,7 @@ La promotion se fait en base, à la main, et c'est voulu :
 
 ```bash
 # 1. créer le compte normalement
-curl -X POST http://localhost:3000/api/users/register \
+curl -X POST http://localhost:3300/api/users/register \
   -H "Content-Type: application/json" \
   -d '{"email":"admin@spotheplace.fr","password":"un-mot-de-passe-long","username":"Wendy"}'
 ```
@@ -58,7 +58,7 @@ La session est un cookie `httpOnly` : l'API ne renvoie plus de jeton dans le
 corps de la réponse. En ligne de commande, il faut donc un bocal à cookies.
 
 ```bash
-curl -c session.txt -X POST http://localhost:3000/api/users/login \
+curl -c session.txt -X POST http://localhost:3300/api/users/login \
   -H "Content-Type: application/json" \
   -d '{"email":"admin@spotheplace.fr","password":"un-mot-de-passe-long"}'
 ```
@@ -94,7 +94,7 @@ qu'au moment où la connexion échoue.
 ## Ajouter une adresse
 
 ```bash
-curl -b session.txt -X POST http://localhost:3000/api/cafes \
+curl -b session.txt -X POST http://localhost:3300/api/cafes \
   -H "Content-Type: application/json" \
   -d '{
     "nom": "Café Example",
@@ -145,11 +145,11 @@ Deux façons de renseigner `image_url` :
 
 ```bash
 # 1. téléverser un fichier — il est rangé dans back/uploads/
-curl -b session.txt -X POST http://localhost:3000/api/cafes/1/image \
+curl -b session.txt -X POST http://localhost:3300/api/cafes/1/image \
   -F "image=@photo.jpg"
 
 # 2. ou coller l'adresse d'une image hébergée ailleurs
-curl -b session.txt -X PUT http://localhost:3000/api/cafes/1 \
+curl -b session.txt -X PUT http://localhost:3300/api/cafes/1 \
   -H "Content-Type: application/json" \
   -d '{"image_url": "https://exemple.fr/photo.jpg"}'
 ```
@@ -172,16 +172,16 @@ URL, elles, ne posent pas ce problème.
 
 ```bash
 # à la corbeille : la fiche disparaît du site, rien n'est détruit
-curl -b session.txt -X DELETE http://localhost:3000/api/cafes/1
+curl -b session.txt -X DELETE http://localhost:3300/api/cafes/1
 
 # la ressortir
-curl -b session.txt -X POST http://localhost:3000/api/cafes/1/restaurer
+curl -b session.txt -X POST http://localhost:3300/api/cafes/1/restaurer
 
 # voir ce qui s'y trouve
-curl -b session.txt http://localhost:3000/api/cafes/corbeille
+curl -b session.txt http://localhost:3300/api/cafes/corbeille
 
 # détruire pour de bon — emporte les critères, les avis et les favoris
-curl -b session.txt -X DELETE "http://localhost:3000/api/cafes/1?definitif=1"
+curl -b session.txt -X DELETE "http://localhost:3300/api/cafes/1?definitif=1"
 ```
 
 Une suppression ordinaire est réversible : c'est le défaut parce qu'une seule
@@ -192,7 +192,7 @@ explicitement.
 ## Chercher une adresse
 
 ```bash
-curl "http://localhost:3000/api/cafes/search?q=belleville"
+curl "http://localhost:3300/api/cafes/search?q=belleville"
 ```
 
 `q` cherche dans le nom, l'adresse, la description et le verdict. Il se combine
@@ -208,11 +208,11 @@ nom de la fiche qui occupe déjà l'adresse.
 ## Modifier, supprimer
 
 ```bash
-curl -b session.txt -X PUT http://localhost:3000/api/cafes/1 \
+curl -b session.txt -X PUT http://localhost:3300/api/cafes/1 \
   -H "Content-Type: application/json" \
   -d '{"coup_de_coeur": 1}'
 
-curl -b session.txt -X DELETE http://localhost:3000/api/cafes/1
+curl -b session.txt -X DELETE http://localhost:3300/api/cafes/1
 ```
 
 Un `PUT` ne touche que les champs envoyés. La suppression met à la corbeille —

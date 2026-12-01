@@ -86,7 +86,7 @@ public. Générer le sien avec `openssl rand -base64 48`.
 ```bash
 cd front/frontend
 npm install
-npm run dev             # vite, port 5173
+npm run dev             # vite, port 5300
 ```
 
 En développement, Vite relaie `/api` vers le back (`vite.config.js`). Le front
@@ -94,7 +94,7 @@ et l'API partagent donc la même origine, ce qui est la condition pour que le
 cookie de session circule. `VITE_API_URL` vaut `/api` et il n'y a aucune URL
 d'API écrite en dur dans un composant.
 
-Sur macOS, le port 5000 est occupé par le récepteur AirPlay : garder 3000.
+Sur macOS, le port 5000 est occupé par le récepteur AirPlay : garder 3300.
 
 ---
 
@@ -104,7 +104,7 @@ Sur macOS, le port 5000 est occupé par le récepteur AirPlay : garder 3000.
 
 | Variable | Obligatoire | Rôle |
 |---|---|---|
-| `PORT` | non (3000) | port d'écoute |
+| `PORT` | non (3300) | port d'écoute |
 | `DB_HOST`, `DB_USER`, `DB_NAME` | oui | connexion base |
 | `DB_PASSWORD` | non | vide accepté en local |
 | `JWT_SECRET` | oui | signature des jetons, aucun repli |

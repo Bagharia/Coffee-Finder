@@ -102,7 +102,15 @@ app.use((err, req, res, next) => {
   res.status(err.status || 500).json({ error: 'Erreur serveur' });
 });
 
-const serveur = app.listen(PORT, () => {
+// Express 5 passe l'erreur d'écoute à ce rappel. L'ignorer laissait le
+// processus vivant (le pool MySQL le retient) sans aucun port ouvert, avec un
+// faux « API sur … » dans le journal, pendant qu'un autre service répondait
+// à sa place sur le même port.
+const serveur = app.listen(PORT, (err) => {
+  if (err) {
+    journal.erreur(`Impossible d'écouter sur le port ${PORT} : ${err.code === 'EADDRINUSE' ? 'déjà utilisé par un autre programme' : err.message}.`);
+    process.exit(1);
+  }
   journal.info(`API SpotThePlace sur http://localhost:${PORT} (${NODE_ENV})`);
   journal.info(`Origine autorisée : ${FRONTEND_URL}`);
   journal.info(`trust proxy : ${TRUST_PROXY ? 'activé' : 'désactivé'}`);
